@@ -1,4 +1,4 @@
-export type CategoryId = 'todos' | 'franela' | 'pantalon' | 'zapato';
+export type CategoryId = 'todos' | 'laptop' | 'telefono' | 'audifono';
 
 export type ProductCategory = Exclude<CategoryId, 'todos'>;
 
