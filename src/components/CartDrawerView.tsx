@@ -62,8 +62,30 @@ export function CartDrawerView({
 
   const handleConfirmOrder = () => {
     const code = Math.floor(1000 + Math.random() * 9000);
+    const orderNumber = `CP-${code}`;
+    const orderLines = items.map(({ entry, product }) =>
+      `• ${product.name} | Talla: ${entry.size} | Cantidad: ${entry.quantity} | ${formatCurrency(product.price * entry.quantity)}`
+    );
+    const message = [
+      'Hola, quiero confirmar este pedido de COMPUTECH:',
+      `Pedido: #${orderNumber}`,
+      '',
+      ...orderLines,
+      '',
+      `Artículos: ${totalCount}`,
+      `Subtotal: ${formatCurrency(subtotal)}`,
+      ...(discountRate > 0 ? [`Descuento: ${Math.round(discountRate * 100)}% (-${formatCurrency(discountAmount)})`] : []),
+      `Envío: ${shippingFee === 0 ? 'Gratis' : formatCurrency(shippingFee)}`,
+      `TOTAL: ${formatCurrency(finalTotal)}`,
+      '',
+      'Por favor, confirmen disponibilidad y detalles de entrega. Gracias.'
+    ].join('\\n');
+
+    const whatsappUrl = `https://wa.me/58737373738?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
     setConfirmedOrder({
-      orderNumber: `KR-${code}`,
+      orderNumber,
       total: finalTotal,
       count: totalCount,
       discountPercent: Math.round(discountRate * 100),
@@ -116,7 +138,7 @@ export function CartDrawerView({
           )}
           <div className="mt-2.5 flex items-center justify-between border-t border-black/8 pt-2.5">
             <span className="font-heading text-xs uppercase tracking-wider text-[#555550]">
-              Total pagado
+              Total del pedido
             </span>
             <span className="font-display text-2xl text-[#1B432C] tabular-nums">
               {formatCurrency(confirmedOrder.total)}
