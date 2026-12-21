@@ -1,4 +1,14 @@
 import type { CategoryId, DiscountRate, Product, ProductCategory } from '../types';
+import laptop1 from '../assets/images/laptop_1.jpg';
+import laptop2 from '../assets/images/laptop_2.jpg';
+import laptop3 from '../assets/images/laptop_3.jpg';
+import laptop4 from '../assets/images/laptop_4.jpg';
+import telefono1 from '../assets/images/telefono_1.jpg';
+import telefono2 from '../assets/images/telefono_2.jpg';
+import audifono1 from '../assets/images/audifono_1.jpg';
+import audifono2 from '../assets/images/audifono_2.jpg';
+import audifono3 from '../assets/images/audifono_3.jpg';
+import audifono4 from '../assets/images/audifono_4.jpg';
 
 export const CATEGORY_META: Record<
   CategoryId,
@@ -52,7 +62,7 @@ export const PRODUCTS: Product[] = [
     category: 'laptop',
     categoryLabel: 'Laptop',
     price: 750,
-    image: `${import.meta.env.BASE_URL}src/laptop-1.jpg',
+    image: laptop1,
     fabricNote: '16GB RAM / 512GB SSD',
     fit: 'Pantalla 14" FHD',
     description: 'Equipo rápido para trabajo, estudio y edición ligera.',
@@ -67,7 +77,7 @@ export const PRODUCTS: Product[] = [
     category: 'laptop',
     categoryLabel: 'Laptop',
     price: 680,
-    image: `${import.meta.env.BASE_URL}src/laptop-2.jpg',
+    image: laptop2,
     fabricNote: '8GB RAM / 256GB SSD',
     fit: 'Ultraligera',
     description: 'Batería de larga duración y chasis de aluminio.',
@@ -82,7 +92,7 @@ export const PRODUCTS: Product[] = [
     category: 'laptop',
     categoryLabel: 'Laptop',
     price: 980,
-    image: `${import.meta.env.BASE_URL}src/laptop-3.jpg',
+    image: laptop3,
     fabricNote: 'RTX / 144Hz',
     fit: 'Alto rendimiento',
     description: 'Ideal para diseño, render y juegos exigentes.',
@@ -96,7 +106,7 @@ export const PRODUCTS: Product[] = [
     category: 'laptop',
     categoryLabel: 'Laptop',
     price: 520,
-    image: `${import.meta.env.BASE_URL}src/laptop-4.jpg',
+    image: laptop4,
     fabricNote: '8GB RAM / 512GB SSD',
     fit: 'Teclado numérico',
     description: 'Pensada para administración, ventas y tareas diarias.',
@@ -112,7 +122,7 @@ export const PRODUCTS: Product[] = [
     category: 'telefono',
     categoryLabel: 'Teléfono',
     price: 390,
-    image: `${import.meta.env.BASE_URL}src/telefono-1.jpg',
+    image: telefono1,
     fabricNote: 'Cámara 108MP / 5G',
     fit: 'AMOLED 120Hz',
     description: 'Excelente fotografía nocturna y carga rápida.',
@@ -127,7 +137,7 @@ export const PRODUCTS: Product[] = [
     category: 'telefono',
     categoryLabel: 'Teléfono',
     price: 210,
-    image: `${import.meta.env.BASE_URL}src/telefono-2.jpg',
+    image: telefono2,
     fabricNote: 'Batería 5000mAh',
     fit: 'Doble SIM',
     description: 'Equilibrio entre precio, autonomía y fluidez.',
@@ -141,7 +151,7 @@ export const PRODUCTS: Product[] = [
     category: 'telefono',
     categoryLabel: 'Teléfono',
     price: 640,
-    image: `${import.meta.env.BASE_URL}src/telefono-3.jpg',
+    image: `${import.meta.env.BASE_URL}assets/images/telefono_3.jpg`,
     fabricNote: 'Zoom óptico / 5G',
     fit: 'Resistente al agua',
     description: 'Rendimiento de gama alta y video estabilizado.',
@@ -155,7 +165,7 @@ export const PRODUCTS: Product[] = [
     category: 'telefono',
     categoryLabel: 'Teléfono',
     price: 295,
-    image: `${import.meta.env.BASE_URL}src/telefono-4.jpg',
+    image: `${import.meta.env.BASE_URL}assets/images/telefono_4.jpg`,
     fabricNote: 'NFC / Carga rápida',
     fit: 'Uso a una mano',
     description: 'Cómodo en bolsillo con respuesta ágil para apps y redes.',
@@ -171,7 +181,7 @@ export const PRODUCTS: Product[] = [
     category: 'audifono',
     categoryLabel: 'Audífonos',
     price: 85,
-    image: `${import.meta.env.BASE_URL}src/audifono_1.jpg',
+    image: audifono1,
     fabricNote: 'Cancelación activa',
     fit: 'Over-ear Bluetooth',
     description: 'Aislamiento de ruido para viajes, oficina y estudio.',
@@ -186,7 +196,7 @@ export const PRODUCTS: Product[] = [
     category: 'audifono',
     categoryLabel: 'Audífonos',
     price: 45,
-    image: `${import.meta.env.BASE_URL}src/audifono_2.jpg',
+    image: audifono2,
     fabricNote: 'Estuche 30h',
     fit: 'In-ear ligeros',
     description: 'Conexión estable y micrófono claro para llamadas.',
@@ -200,7 +210,7 @@ export const PRODUCTS: Product[] = [
     category: 'audifono',
     categoryLabel: 'Audífonos',
     price: 120,
-    image: `${import.meta.env.BASE_URL}src/audifono_3.jpg',
+    image: audifono3,
     fabricNote: 'Audio Hi-Res',
     fit: 'Almohadillas suaves',
     description: 'Sonido limpio y detallado para música y edición.',
@@ -214,7 +224,7 @@ export const PRODUCTS: Product[] = [
     category: 'audifono',
     categoryLabel: 'Audífonos',
     price: 55,
-    image: `${import.meta.env.BASE_URL}src/audifono_4.jpg',
+    image: audifono4,
     fabricNote: 'Resistente a sudor',
     fit: 'Sujeción deportiva',
     description: 'Pensados para gimnasio, correr y entrenamientos.',
