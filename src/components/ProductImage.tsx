@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Footprints, Shirt } from 'lucide-react';
+import { Headphones, Laptop, Smartphone } from 'lucide-react';
 import type { ProductCategory } from '../types';
 
 interface ProductImageProps {
@@ -52,9 +52,9 @@ export function ProductImage({
           className="flex h-12 w-12 items-center justify-center rounded-2xl text-white"
           style={{ backgroundColor: accentColor }}
         >
-          {category === 'franela' && <Shirt className="h-6 w-6" strokeWidth={1.7} />}
-          {category === 'pantalon' && <PantsIcon className="h-6 w-6" />}
-          {category === 'zapato' && <Footprints className="h-6 w-6" strokeWidth={1.7} />}
+          {category === 'laptop' && <Laptop className="h-6 w-6" strokeWidth={1.7} />}
+          {category === 'telefono' && <Smartphone className="h-6 w-6" strokeWidth={1.7} />}
+          {category === 'audifono' && <Headphones className="h-6 w-6" strokeWidth={1.7} />}
         </div>
         <span className="line-clamp-2 text-[11px] font-medium text-neutral-600">{alt}</span>
       </div>
