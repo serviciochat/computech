@@ -81,7 +81,7 @@ export function CartDrawerView({
       `TOTAL A PAGAR: ${formatCurrency(finalTotal)}`,
       '',
       'Por favor, confirmen disponibilidad y detalles de entrega. Gracias.',
-    ].join('\\n');
+    ].join('\n');
 
     const whatsappUrl = `https://wa.me/58737373738?text=${encodeURIComponent(message)}`;
 
