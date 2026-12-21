@@ -109,9 +109,9 @@ export default function App() {
   const categoryCounts = useMemo<Record<CategoryId, number>>(
     () => ({
       todos: PRODUCTS.length,
-      franela: PRODUCTS.filter((p) => p.category === 'franela').length,
-      pantalon: PRODUCTS.filter((p) => p.category === 'pantalon').length,
-      zapato: PRODUCTS.filter((p) => p.category === 'zapato').length,
+      laptop: PRODUCTS.filter((p) => p.category === 'laptop').length,
+      telefono: PRODUCTS.filter((p) => p.category === 'telefono').length,
+      audifono: PRODUCTS.filter((p) => p.category === 'audifono').length,
     }),
     []
   );
