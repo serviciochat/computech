@@ -1,0 +1,6 @@
+{
+  "name": "KRONOS — Catálogo Urbano",
+  "description": "Catálogo móvil animado de ropa urbana con física parabólica al carrito, selector de descuentos y gestión completa de pedido.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

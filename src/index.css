@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", "Oswald", sans-serif;
+  --font-heading: "Oswald", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-canvas: #F4F4F2;
+  --color-franela: #B84122;
+  --color-pantalon: #1B432C;
+  --color-zapato: #1E242B;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #E5E5E0;
+    color: #141414;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+}
