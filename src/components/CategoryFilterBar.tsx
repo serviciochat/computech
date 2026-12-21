@@ -8,7 +8,7 @@ interface CategoryFilterBarProps {
   counts: Record<CategoryId, number>;
 }
 
-const CATEGORIES: CategoryId[] = ['todos', 'franela', 'pantalon', 'zapato'];
+const CATEGORIES: CategoryId[] = ['todos', 'laptop', 'telefono', 'audifono'];
 
 export function CategoryFilterBar({
   activeCategory,
@@ -19,7 +19,7 @@ export function CategoryFilterBar({
     <div
       className="flex items-center gap-1.5 rounded-2xl bg-[#E7E7E3] p-1.5"
       role="tablist"
-      aria-label="Categorías de ropa"
+      aria-label="Categorías de productos"
     >
       {CATEGORIES.map((category) => {
         const meta = CATEGORY_META[category];
