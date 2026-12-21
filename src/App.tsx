@@ -288,7 +288,7 @@ export default function App() {
                 onClick={() => handleSelectTab('inicio')}
                 className="font-display text-[26px] uppercase leading-none tracking-tight text-[#141414] focus-visible:outline-none"
               >
-                KRONOS
+                TIENDA DE MARÍA
               </button>
 
               <motion.button
