@@ -61,13 +61,15 @@ export function CartDrawerView({
   const freeShippingProgress = Math.min(100, (afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
 
   const handleConfirmOrder = () => {
+    if (items.length === 0) return;
+
     const code = Math.floor(1000 + Math.random() * 9000);
     const orderNumber = `CP-${code}`;
     const orderLines = items.map(({ entry, product }) =>
-      `• ${product.name} | Talla: ${entry.size} | Cantidad: ${entry.quantity} | ${formatCurrency(product.price * entry.quantity)}`
+      `• ${product.name} | Variante: ${entry.size} | Cantidad: ${entry.quantity} | ${formatCurrency(product.price * entry.quantity)}`
     );
     const message = [
-      'Hola, quiero confirmar este pedido de COMPUTECH:',
+      'Hola, quiero realizar este pedido en COMPUTECH:',
       `Pedido: #${orderNumber}`,
       '',
       ...orderLines,
@@ -76,21 +78,16 @@ export function CartDrawerView({
       `Subtotal: ${formatCurrency(subtotal)}`,
       ...(discountRate > 0 ? [`Descuento: ${Math.round(discountRate * 100)}% (-${formatCurrency(discountAmount)})`] : []),
       `Envío: ${shippingFee === 0 ? 'Gratis' : formatCurrency(shippingFee)}`,
-      `TOTAL: ${formatCurrency(finalTotal)}`,
+      `TOTAL A PAGAR: ${formatCurrency(finalTotal)}`,
       '',
-      'Por favor, confirmen disponibilidad y detalles de entrega. Gracias.'
+      'Por favor, confirmen disponibilidad y detalles de entrega. Gracias.',
     ].join('\\n');
 
     const whatsappUrl = `https://wa.me/58737373738?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
-    setConfirmedOrder({
-      orderNumber,
-      total: finalTotal,
-      count: totalCount,
-      discountPercent: Math.round(discountRate * 100),
-    });
-    onClearCart();
+    // Navigate in the same tab: mobile browsers can block window.open popups
+    // after checkout state changes. This guarantees the WhatsApp handoff.
+    window.location.assign(whatsappUrl);
   };
 
   if (confirmedOrder) {
